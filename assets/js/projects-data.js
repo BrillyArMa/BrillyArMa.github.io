@@ -205,7 +205,7 @@ window.PROJECTS = [
     ],
     links: {
       study:
-        "https://github.com/BrillyArMa/project-showcase/blob/cb4b2f7971913276b7f0b2627ce46c726974c77c/whatsapp-bot-cendana/Readme.md",
+        "https://github.com/BrillyArMa/project-showcase/blob/fa0702cbca5901218348d700d078f271dae22ff2/whatsapp-bot-cendana/Readme.md",
       demo: "",
       repo: "",
       video: "",
