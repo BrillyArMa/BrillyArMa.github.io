@@ -37,6 +37,7 @@ $(function () {
             type: {
               code: "Software development",
               automation: "AI & Automation",
+              business_analysis : "Business analysis",
             },
           },
           id: {
@@ -75,6 +76,7 @@ $(function () {
             type: {
               code: "Pengembangan software",
               automation: "AI & Otomatisasi",
+              business_analysis: "Analis Bisnis",
             },
           },
         };
