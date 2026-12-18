@@ -290,37 +290,65 @@ window.PROJECTS = [
     id: "private-llm",
     type: "automation",
     image: "assets/img/Private-LLM-Deployment_RL.png",
-    title: "Private LLM Infrastructure & Secure Inference",
-    role: t("Software Engineer", "Software Engineer"),
-    period: t("2026 · Independent Project", "2026 · Proyek Mandiri"),
+    title: "Private LLM Infrastructure",
+    role: t("AI Automation Engineer", "AI Automation Engineer"),
+    period: t("2024-2026 · Personal Project", "2024-2026 · Proyek Pribadi"),
     summary: t(
-      "A self-hosted LLM environment so sensitive data stays under your control.",
-      "Lingkungan LLM self-hosted agar data sensitif tetap berada dalam kendali sendiri.",
+      "A private AI setup at home. The models run on my own PC, and my phone and laptop reach them from anywhere over a private VPN. My personal data stays on my hardware, and testing doesn't cost anything per token.",
+      "Setup AI pribadi di rumah. Model berjalan di PC saya sendiri, dan ponsel serta laptop saya mengaksesnya dari mana saja lewat VPN privat. Data pribadi tetap di perangkat saya, dan pengujian tidak dikenai biaya per token."
     ),
     problem: t(
-      "Premium external AI services are costly and send sensitive information to third parties.",
-      "Layanan AI premium eksternal mahal dan mengirim informasi sensitif ke pihak ketiga.",
+      "I wanted to use AI with my own data without depending on each provider's data policy, and without paying a subscription. I also needed it on my smartphone and on a laptop with no GPU, not only at the one computer that runs the model.",
+      "Saya ingin memakai AI dengan data saya sendiri tanpa bergantung pada kebijakan data tiap penyedia, dan tanpa membayar langganan. Saya juga membutuhkannya di smartphone dan di laptop tanpa GPU, bukan hanya di satu komputer yang menjalankan modelnya."
     ),
     solution: t(
-      "Private inference servers reachable from multiple platforms through secure VPN tunneling, designed for data privacy and security.",
-      "Private inference server yang dapat diakses dari banyak platform lewat VPN aman, dirancang untuk privasi dan keamanan data.",
+      "I run the models on my PC with LM Studio. My phone and laptop connect to it through a private VPN (Tailscale), and I use the LMSA app on the phone to chat with it. n8n runs on the same PC in Docker, and Cloudflare lets me reach it from my laptop, so I can work on workflows that use the AI without editing the project on the server directly. The PC is a consumer machine with an RTX 4060 Ti (16 GB) and 128 GB of RAM, and it is on almost all the time, with a large UPS for short power cuts. The models I use are open ones such as Gemma 4 12B, Qwen 3.5 9B and Qwen 3.8 27B. It already runs a real project: the WhatsApp booking bot for Cendana Music Studio runs on it.",
+      "Saya menjalankan model di PC dengan LM Studio. Ponsel dan laptop saya terhubung ke sana lewat VPN privat (Tailscale), dan di ponsel saya memakai aplikasi LMSA untuk berbincang dengannya. n8n berjalan di PC yang sama dalam Docker, dan Cloudflare membuat saya bisa mengaksesnya dari laptop, sehingga saya bisa mengerjakan workflow yang memakai AI tanpa mengubah project di server secara langsung. PC-nya adalah mesin konsumen dengan RTX 4060 Ti (16 GB) dan RAM 128 GB, yang menyala hampir sepanjang waktu, dengan UPS besar untuk mati listrik singkat. Model yang saya pakai adalah model terbuka seperti Gemma 4 12B, Qwen 3.5 9B, dan Qwen 3.8 27B. Setup ini sudah menjalankan project nyata: bot booking WhatsApp Cendana Music Studio berjalan di sini."
     ),
-    results: [],
-    features: [],
-    tech: ["Docker", "Private Inference Servers", "VPN", "LM Studio"],
-    domain: [],
+    results: [
+      { value: t("~US$3-5", "~US$3-5"), label: t("a month in electricity, versus ~US$40-50 in AI tokens for n8n testing alone (rough estimates, electricity only)", "per bulan untuk listrik, dibanding ~US$40-50 untuk token AI pengujian n8n saja (perkiraan kasar, hanya listrik)") },
+      { value: t("No limit", "Tanpa batas"), label: t("on how often I can test and tune n8n workflows", "berapa kali saya bisa menguji dan menyempurnakan workflow n8n") },
+      { value: t("Any device", "Perangkat apa pun"), label: t("a smartphone or a laptop without a GPU, from anywhere with internet", "smartphone atau laptop tanpa GPU, dari mana saja yang ada internet") }
+    ],
+    flow: [
+      t("I open a chat app on my phone, or work on n8n from my laptop.", "Saya membuka aplikasi chat di ponsel, atau mengerjakan n8n dari laptop."),
+      t("The device connects to my PC over a private VPN.", "Perangkat terhubung ke PC saya lewat VPN privat."),
+      t("LM Studio on the PC runs the model and sends the answer back.", "LM Studio di PC menjalankan model dan mengirim jawabannya kembali."),
+      t("n8n, running in Docker on the same PC, asks the model the same way when a workflow needs AI.", "n8n, yang berjalan di Docker pada PC yang sama, bertanya ke model dengan cara yang sama saat sebuah workflow membutuhkan AI."),
+      t("A client's workflow can run on the private model, with a paid model as an option if it is ever needed.", "Workflow klien bisa berjalan di model pribadi, dengan model berbayar sebagai pilihan bila suatu saat dibutuhkan.")
+    ],
+    features: [
+      t("Runs on my own PC, used from a smartphone and a laptop without a GPU", "Berjalan di PC saya sendiri, dipakai dari smartphone dan laptop tanpa GPU"),
+      t("Private VPN access from anywhere with internet", "Akses VPN privat dari mana saja yang ada internet"),
+      t("Supports n8n, OnlyOffice and ComfyUI", "Mendukung n8n, OnlyOffice, dan ComfyUI"),
+      t("Open models roughly in the 9B to 27B range that respond quickly on this hardware", "Model terbuka berukuran sekitar 9B sampai 27B yang merespons cepat di perangkat ini")
+    ],
+    decisions: [
+      { title: t("Run the model on my own PC", "Menjalankan model di PC sendiri"),
+        why: t("My personal data stays on my own hardware, instead of depending on each provider's data policy.", "Data pribadi saya tetap di perangkat sendiri, tidak bergantung pada kebijakan data tiap penyedia.") },
+      { title: t("Reach it through a private VPN", "Diakses lewat VPN privat"),
+        why: t("The phone and the laptop connect to the PC through Tailscale, from anywhere there is internet.", "Ponsel dan laptop terhubung ke PC lewat Tailscale, dari mana saja yang ada internet.") },
+      { title: t("One PC runs the model, the other devices just connect", "Satu PC menjalankan model, perangkat lain tinggal terhubung"),
+        why: t("A smartphone and a laptop without a GPU can't run these models, but they don't need to.", "Smartphone dan laptop tanpa GPU tidak bisa menjalankan model ini, tetapi memang tidak perlu.") },
+      { title: t("Private models first, a paid model only when needed", "Model pribadi lebih dulu, model berbayar hanya bila perlu"),
+        why: t("I test n8n workflows on my own models without limit. If a client project ever needs a paid model, I switch only for that project, once the workflow works. Today the Cendana bot runs on the local model, and a hosted AI service is only its backup for long power cuts.", "Saya menguji workflow n8n di model sendiri tanpa batas. Bila suatu project klien kelak membutuhkan model berbayar, saya beralih hanya untuk project itu setelah workflow berhasil. Saat ini bot Cendana berjalan di model lokal, dan layanan AI hosted hanya menjadi cadangannya saat listrik mati lama.") }
+    ],
+    challenges: [
+      t("Making a smaller model good enough. I develop and test n8n workflows on models smaller than the paid ones. If a small model already gives good answers, a commercial model would do even better, so the real work is tuning the workflow until even the smaller model responds well.",
+        "Membuat model yang lebih kecil cukup bagus. Saya mengembangkan dan menguji workflow n8n pada model yang lebih kecil dari yang berbayar. Jika model kecil sudah memberi jawaban bagus, model komersial tentu akan lebih baik lagi, jadi pekerjaan utamanya adalah menyempurnakan workflow sampai model yang kecil pun merespons dengan baik."),
+      t("Using one PC from every device. A smartphone and a laptop without a GPU can't run these models, so I made the PC the one place where the model runs and connected the other devices to it over a private VPN. It took from 2024 to 2026 to get from a setup that only worked at the PC to one that works anywhere there is internet.",
+        "Memakai satu PC dari semua perangkat. Smartphone dan laptop tanpa GPU tidak bisa menjalankan model ini, jadi saya menjadikan PC sebagai satu-satunya tempat model berjalan dan menghubungkan perangkat lain ke sana lewat VPN privat. Dibutuhkan 2024 sampai 2026 untuk berpindah dari setup yang hanya bekerja di PC menjadi yang bekerja di mana saja ada internet.")
+    ],
+    usecases: [
+      t("Testing automations before paying per token", "Menguji otomatisasi sebelum membayar per token"),
+      t("Private AI for sensitive documents", "AI pribadi untuk dokumen sensitif"),
+      t("Teams without GPUs who still need AI access", "Tim tanpa GPU yang tetap membutuhkan akses AI")
+    ],
+    tech: ["Docker", "LM Studio", "Tailscale VPN", "Cloudflare", "n8n"],
+    domain: ["AI Infrastructure"],
     gallery: [],
-    flow: [],
-    decisions: [],
-    usecases: [],
-    links: {
-      study:
-        "https://github.com/brillyarma/project-showcase/tree/main/private-llm-infrastructure/",
-      demo: "",
-      repo: "",
-      video: "",
-    },
-    challenges: [],
+    note: t("Setup details such as addresses, ports and configuration are left out on purpose.", "Detail setup seperti alamat, port, dan konfigurasi sengaja tidak ditampilkan."),
+    links: { study: "https://github.com/brillyarma/project-showcase/tree/main/private-llm-infrastructure/", demo: "", repo: "", video: "" }
   },
   {
     id: "business-solution-analysis-data-strategy",
