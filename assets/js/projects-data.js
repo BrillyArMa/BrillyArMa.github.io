@@ -352,7 +352,7 @@ window.PROJECTS = [
   },
   {
     id: "business-solution-analysis-data-strategy",
-    type: "code",
+    type: "business_analysis",
     image: "assets/img/executive-interaction-date-filter.png",
     title: "Business Solution Analysis & Data Strategy",
     role: t("Technical Liaison", "Technical Liaison"),
