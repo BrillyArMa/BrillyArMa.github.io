@@ -205,7 +205,7 @@ window.PROJECTS = [
     ],
     links: {
       study:
-        "https://github.com/BrillyArMa/project-showcase/blob/fa0702cbca5901218348d700d078f271dae22ff2/whatsapp-bot-cendana/Readme.md",
+        "https://github.com/brillyarma/project-showcase/tree/main/whatsapp-bot-cendana/Readme.md",
       demo: "",
       repo: "",
       video: "",
@@ -284,7 +284,7 @@ window.PROJECTS = [
       { src: "assets/img/project/raisa/raisa-5-reporting.png", caption: t("Reporting: filter, view and download", "Pelaporan: filter, lihat, dan unduh") }
     ],
     note: t("Internal Telkomsel system, described at process level. No data, screenshots or system details are shown.", "Sistem internal Telkomsel, dijelaskan pada tingkat proses. Tidak ada data, screenshot, atau detail sistem yang ditampilkan."),
-    links: { study: "https://github.com/BrillyArMa/project-showcase/blob/cb4b2f7971913276b7f0b2627ce46c726974c77c/RAISA/Readme.md", demo: "", repo: "", video: "" }
+    links: { study: "https://github.com/brillyarma/project-showcase/tree/main/RAISA/Readme.md", demo: "", repo: "", video: "" }
   },
   {
     id: "private-llm",
@@ -348,7 +348,7 @@ window.PROJECTS = [
     domain: ["AI Infrastructure"],
     gallery: [],
     note: t("Setup details such as addresses, ports and configuration are left out on purpose.", "Detail setup seperti alamat, port, dan konfigurasi sengaja tidak ditampilkan."),
-    links: { study: "https://github.com/brillyarma/project-showcase/tree/main/private-llm-infrastructure/", demo: "", repo: "", video: "" }
+    links: { study: "https://github.com/brillyarma/project-showcase/tree/main/private-llm-infrastructure/Readme.md", demo: "", repo: "", video: "" }
   },
   {
     id: "business-solution-analysis-data-strategy",
@@ -420,7 +420,7 @@ window.PROJECTS = [
       { src: "assets/img/project/business-solution-analysis-data-strategy/bsads-4-repository.png", caption: t("Wireframe: filter the data, then view it or download it as Excel or CSV", "Wireframe: saring data, lalu lihat atau unduh sebagai Excel atau CSV") } 
     ],
     note: t("Internal Telkomsel work, described at process level. No BRD content, metrics or system details are shown.", "Pekerjaan internal Telkomsel, dijelaskan pada tingkat proses. Tidak ada isi BRD, metrik, atau detail sistem yang ditampilkan."),
-    links: { study: "https://github.com/BrillyArMa/project-showcase/blob/cb4b2f7971913276b7f0b2627ce46c726974c77c/business-solution-analysis-data-strategy/Readme.md", demo: "", repo: "", video: "" }
+    links: { study: "https://github.com/brillyarma/project-showcase/tree/main/business-solution-analysis-data-strategy/Readme.md", demo: "", repo: "", video: "" }
   },
   {
     id: "mbjj",
@@ -485,7 +485,7 @@ window.PROJECTS = [
     domain: ["Telecommunications", "Education"],
     gallery: [],
     note: t("Internal Telkomsel system, described at process level. No data, screenshots or system details are shown.", "Sistem internal Telkomsel, dijelaskan pada tingkat proses. Tidak ada data, screenshot, atau detail sistem yang ditampilkan."),
-    links: { study: "https://github.com/BrillyArMa/project-showcase/blob/cb4b2f7971913276b7f0b2627ce46c726974c77c/mbjj/readme.md", demo: "", repo: "", video: "" }
+    links: { study: "https://github.com/brillyarma/project-showcase/tree/main/mbjj/Readme.md", demo: "", repo: "", video: "" }
   },
   {
     id: "ekskul-widuri",
@@ -691,7 +691,7 @@ window.PROJECTS = [
     ],
     links: {
       study:
-        "https://github.com/BrillyArMa/project-showcase/blob/cb4b2f7971913276b7f0b2627ce46c726974c77c/ekskul-widuri/Readme.md",
+        "https://github.com/brillyarma/project-showcase/tree/main/ekskul-widuri/Readme.md",
       demo: "",
       repo: "",
       video: "",
