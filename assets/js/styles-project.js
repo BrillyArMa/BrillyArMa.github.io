@@ -37,7 +37,7 @@ $(function () {
             type: {
               code: "Software development",
               automation: "AI & Automation",
-              business_analysis : "Business analysis",
+              business_analysis : "Business Analysis",
             },
           },
           id: {
